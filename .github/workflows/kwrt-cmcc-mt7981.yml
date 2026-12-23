@@ -1,10 +1,7 @@
 name: 🛠️ Glowrt · Kwrt CMCC MT7981
 
-# 定时任务：每周四启动；各 workflow 依次延后 2 小时，避免并发抢占 runner。
 # 多机型分组并行（matrix），缓存走 glowrt-build.yml 的全局 ccache。
 on:
-  schedule:
-    - cron: '0 06 * * 4'   # 每周四 UTC 06:00（北京时间 14:00）
   workflow_dispatch:
     inputs:
       make_release:

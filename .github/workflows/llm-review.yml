@@ -1,8 +1,6 @@
 name: LLM Review
 
 on:
-  schedule:
-    - cron: '0 3,15 * * *'
   workflow_dispatch:
     inputs:
       max_prs:
@@ -65,7 +63,7 @@ jobs:
           echo "extra_repos=$extra" >> "$GITHUB_OUTPUT"
 
   nightly:
-    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.repository_owner == 'openwrt'
+    if: (github.event_name == 'workflow_dispatch') && github.repository_owner == 'openwrt'
     needs: detect-kernels
     permissions:
       pull-requests: read

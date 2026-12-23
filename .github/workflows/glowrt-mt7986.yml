@@ -4,8 +4,6 @@ name: 🛠️ Glowrt · MT7986 全机型（机型分组并行）
 # 每组独立 ccache（cache_key）与 Release tag（release_suffix），编译走 glowrt-build.yml。
 # device_group/total 由 glowrt-build.yml 在 defconfig 后按组过滤机型（关闭 ALL_PROFILES）。
 on:
-  schedule:
-    - cron: '20 13 * * 4'   # 北京时间 = UTC+8
   workflow_dispatch:
     inputs:
       make_release:

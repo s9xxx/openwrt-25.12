@@ -2,10 +2,7 @@ name: 🛠️ Glowrt Qihoo T5G/T6M Build
 
 # Qihoo T5G / T6M（MT7621, 128MB NAND）· 由 immortalwrt PR#2436 移植到 25.12
 # 仅 argon 主题（不装 iStore / 中文包 / wifi-boost 等其它定制）
-# 定时：跟随 s9 主仓库错开策略（周六 UTC 00:00）
 on:
-  schedule:
-    - cron: '0 0 * * 6'   # 周六 UTC 00:00 = 北京 08:00
   workflow_dispatch:
     inputs:
       make_release:
@@ -249,7 +246,7 @@ jobs:
                   os.rename(src,dst); print('RENAME',n,'->',new)
           PYEOF
       - name: 发布 Release
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.make_release != false) }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.make_release != false) }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}

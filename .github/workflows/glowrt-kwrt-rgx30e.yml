@@ -6,8 +6,6 @@ name: 🛠️ Glowrt · 私有机型 锐捷 RG-X30E (MT7981) (rgx30e)
 # 产物：Glowrt-25.12-<设备>-YYYYMMDD；定时与缓存随主仓库配置。
 
 on:
-  schedule:
-    - cron: '0 2  * * 0'
   workflow_dispatch:
     inputs:
       make_release:

@@ -6,8 +6,6 @@ name: 🛠️ Glowrt · 私有机型 锐捷 EW6000GX Pro (MT7986) (ew6000gxpro)
 # 产物：Glowrt-25.12-<设备>-YYYYMMDD；定时与缓存随主仓库配置。
 
 on:
-  schedule:
-    - cron: '0 12 * * 0'
   workflow_dispatch:
     inputs:
       make_release:

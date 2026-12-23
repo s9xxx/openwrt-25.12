@@ -16,16 +16,12 @@
 #
 # 设置与仓库其它 workflow 一致：.github/scripts/vendor.sh 统一处理 feeds / iStore /
 # 主题（零仓库统一 argon）/ 全量简体中文语言包 / 无线首启增强 / 默认中文。
-# 定时：每周一 14:00（北京时间 UTC+8 → UTC 06:00）。
 #
 # ⚠️ 三台原厂都是 128MB NAND：刷这些固件前必须已换 512MB 颗粒 + 刷对应大分区 U-Boot；
 #    原厂 128M 机器会因 compatible 不匹配被拒绝升级（故意的，防变砖）。
 name: 🛠️ Glowrt AX6000/N60/X60 (512M NAND) Build
 
 on:
-  schedule:
-    # 每周一 14:00（北京时间）= UTC 06:00
-    - cron: '0 20 * * 5'
   workflow_dispatch:
     inputs:
       make_release:
@@ -424,7 +420,7 @@ jobs:
   release:
     name: 📦 汇总发布 Release（3 机型）
     needs: build
-    if: ${{ github.event_name == 'schedule' || inputs.make_release != false }}
+    if: ${{ inputs.make_release != false }}
     runs-on: ubuntu-24.04
     steps:
       - name: 下载三组产物
@@ -467,7 +463,7 @@ jobs:
                   os.rename(src,dst); print('RENAME',n,'->',new)
           PYEOF
       - name: 发布 Release
-        if: ${{ github.event_name == 'schedule' || inputs.make_release != false }}
+        if: ${{ inputs.make_release != false }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}

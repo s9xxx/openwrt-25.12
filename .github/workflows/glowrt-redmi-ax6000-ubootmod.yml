@@ -14,9 +14,6 @@
 name: 🛠️ Glowrt · 红米 AX6000 ubootmod 大分区编译（ImmortalWrt 官方支持）
 
 on:
-  schedule:
-    # 北京时间每周一 08:30 = UTC 00:30
-    - cron: '0 12 * * 6'
   workflow_dispatch:
     inputs:
       make_release:

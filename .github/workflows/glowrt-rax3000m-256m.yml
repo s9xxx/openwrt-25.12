@@ -6,10 +6,7 @@ name: 🛠️ Glowrt ·  CMCC RAX3000M / XR30 (NAND 256M)
 # 强制 IPK / 后台 10.1.0.1 root:root / ccache 8G / Release 命名 Glowrt-25.12-*-YYYYMMDD。
 # WiFi：构配方已内置 mt76 驱动+固件，构建时 zero-common.sh check_mtk798x_wifi 强校验，
 #       保证驱动进 .config、网络里有无线。
-# 定时：跟随 s9 主仓库错开策略（每 2 小时顺延，三四个并发）。
 on:
-  schedule:
-    - cron: '0 10 * * 5'
   workflow_dispatch:
     inputs:
       make_release:

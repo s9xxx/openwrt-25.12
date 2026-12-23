@@ -14,9 +14,6 @@ name: 🛠️ Glowrt · CMCC 四机型并行（RAX3000M / XR30 算力版 + NAND 
 # ccache：通过 cache_key 按机型隔离缓存键（8G），避免并行任务争抢同一份缓存。
 
 on:
-  schedule:
-    # 北京时间周六 10:00，一次触发四个 job 并行构建（替代原 02:00/04:00/06:00 三次触发）
-    - cron: '0 2 * * 6'
   workflow_dispatch:
     inputs:
       make_release:

@@ -5,8 +5,6 @@ name: 🛠️ Glowrt · IPQ50xx 全机型（机型分组并行）
 # device_group/total 由 glowrt-build.yml 在 defconfig 后按组过滤机型（静态清单 29 机型）。
 # 2026-12-20：补全官方全部机型，分组由 4 增至 8（每组约 3-4 台）。
 on:
-  schedule:
-    - cron: '50 13 * * 4'   # 北京时间 = UTC+8
   workflow_dispatch:
     inputs:
       make_release:

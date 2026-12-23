@@ -6,8 +6,6 @@ name: 🛠️ Glowrt · 私有机型 锐捷 BE72 Pro (MT7988 WiFi7) (be72pro)
 # 产物：Glowrt-25.12-<设备>-YYYYMMDD；定时与缓存随主仓库配置。
 
 on:
-  schedule:
-    - cron: '0 14 * * 0'
   workflow_dispatch:
     inputs:
       make_release:

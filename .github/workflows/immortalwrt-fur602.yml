@@ -30,9 +30,6 @@ on:
         description: '清理 ccache'
         type: boolean
         default: false
-  schedule:
-    # 每周一 17:00 UTC（北京时间周二 01:00），沿用本仓库 FUR-602 定时
-    - cron: '0 22 * * 5'
   repository_dispatch:
     types: [fur602-build]
 

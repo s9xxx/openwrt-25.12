@@ -14,9 +14,6 @@
 name: Glowrt RAX3000Me V2 (AN8855) 编译
 
 on:
-  schedule:
-    # 北京时间每周一 08:30 = UTC 00:30
-    - cron: '0 18 * * 5'
   workflow_dispatch:
     inputs:
       make_release:

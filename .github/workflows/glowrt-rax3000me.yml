@@ -14,9 +14,6 @@
 name: Glowrt RAX3000Me 编译（ImmortalWrt 官方支持）
 
 on:
-  schedule:
-    # 北京时间每周一 08:30 = UTC 00:30
-    - cron: '0 16 * * 5'
   workflow_dispatch:
     inputs:
       make_release:

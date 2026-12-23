@@ -3,8 +3,6 @@ name: 🛠️ Glowrt · 移植机型（lede 缺口 + WMA301）
 # 单一可信构建入口 glowrt-build.yml：devices/ 配方驱动 + ccache 8G +
 # argon / 中文 / quickstart / iStore(>=128M) / IPK / 后台 10.1.0.1 root:root。
 on:
-  schedule:
-    - cron: '0 14 * * 6'
   workflow_dispatch:
     inputs:
       make_release:
